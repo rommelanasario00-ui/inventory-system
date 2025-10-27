@@ -5,22 +5,22 @@ import { Search, UserPlus, MoreVertical } from "lucide-react"
 import { Card } from "@/components/Card"
 import { Table } from "@/components/Table"
 
-export default function EmployeesPage() {
+export default function StudentsPage() {
   const [query, setQuery] = useState("")
 
-  // Dummy employee data (you can replace this with API data later)
-  const employees = [
-    { Name: "John Dela Cruz", Department: "Engineering", Salary: "₱60,000", Status: "Active" },
-    { Name: "Maria Santos", Department: "Finance", Salary: "₱48,000", Status: "Active" },
-    { Name: "Carlos Reyes", Department: "HR", Salary: "₱39,500", Status: "On Leave" },
-    { Name: "Angela Cruz", Department: "Marketing", Salary: "₱42,500", Status: "Active" },
-    { Name: "Luis Navarro", Department: "IT Support", Salary: "₱38,000", Status: "Inactive" },
+  // Dummy student data (you can replace this with API data later)
+  const students = [
+    { Name: "Juan Dela Cruz", Course: "BS Computer Science", YearLevel: "3rd Year", Status: "Enrolled" },
+    { Name: "Maria Santos", Course: "BS Accountancy", YearLevel: "2nd Year", Status: "Enrolled" },
+    { Name: "Carlos Reyes", Course: "BA Psychology", YearLevel: "4th Year", Status: "On Leave" },
+    { Name: "Angela Cruz", Course: "BS Marketing", YearLevel: "1st Year", Status: "Enrolled" },
+    { Name: "Luis Navarro", Course: "BS Information Tech", YearLevel: "3rd Year", Status: "Inactive" },
   ]
 
   // Simple search filter
-  const filtered = employees.filter((emp) =>
-    emp.Name.toLowerCase().includes(query.toLowerCase()) ||
-    emp.Department.toLowerCase().includes(query.toLowerCase())
+  const filtered = students.filter((student) =>
+    student.Name.toLowerCase().includes(query.toLowerCase()) ||
+    student.Course.toLowerCase().includes(query.toLowerCase())
   )
 
   return (
@@ -28,15 +28,15 @@ export default function EmployeesPage() {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold">Employees</h1>
+          <h1 className="text-2xl font-bold">Students</h1>
           <p className="text-gray-500 text-sm">
-            Manage employee information, status, and salary details.
+            Manage student information, course details, and enrollment status.
           </p>
         </div>
 
         <button className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm px-4 py-2 rounded-md mt-3 sm:mt-0 transition">
           <UserPlus size={16} />
-          Add Employee
+          Add Student
         </button>
       </div>
 
@@ -46,19 +46,19 @@ export default function EmployeesPage() {
           <Search size={18} className="text-gray-500" />
           <input
             type="text"
-            placeholder="Search employees..."
+            placeholder="Search students..."
             className="flex-1 outline-none p-1 text-sm bg-transparent"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
         </div>
 
-        {/* Employee table */}
+        {/* Student table */}
         <div className="p-3">
           <Table
-            columns={["Name", "Department", "Salary", "Status", "Actions"]}
-            data={filtered.map((emp) => ({
-              ...emp,
+            columns={["Name", "Course", "Year Level", "Status", "Actions"]}
+            data={filtered.map((student) => ({
+              ...student,
               Actions: (
                 <button className="p-1 rounded hover:bg-gray-100 transition">
                   <MoreVertical size={16} />
@@ -71,3 +71,4 @@ export default function EmployeesPage() {
     </div>
   )
 }
+
