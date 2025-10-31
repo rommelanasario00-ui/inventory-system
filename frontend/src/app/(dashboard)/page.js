@@ -29,10 +29,10 @@ export default function DashboardPage() {
 
   const students = [
     { Name: "Rommel Anasario", Department: "BSIS", Status: "Active" },
-    { Name: "Recalyn Hachaso", Department: "BSIS", Status: "Active" },
+    { Name: "Recalyn Hachaso", Department: "BSIS", Status: "On Leave" },
     { Name: "Melchor Matalang", Department: "BSIS", Status: "On Leave" },
     { Name: "Bea Mae Fruelda", Department: "BSIS", Status: "Active" },
-    { Name: "Rainy Jane Magbata", Department: "BSIS", Status: "Active" },
+    { Name: "Rainy Jane Magbata", Department: "BSIS", Status: "On Leave" },
     { Name: "Rhondel Dela Cruz", Department: "BSIS", Status: "Active" },
     { Name: "Inigo Joaquin Vasquez", Department: "BSIS", Status: "Active" },
   ]

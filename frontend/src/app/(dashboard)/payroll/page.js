@@ -8,37 +8,125 @@ import { Table } from "@/components/Table"
 export default function BookInventoryPage() {
   const [query, setQuery] = useState("")
 
-  // Dummy book inventory data
-  const books = [
-    {
-      Title: "The Great Gatsby",
-      Author: "F. Scott Fitzgerald",
-      Genre: "Classic Fiction",
-      Copies: 12,
-      Status: "Available",
-    },
-    {
-      Title: "To Kill a Mockingbird",
-      Author: "Harper Lee",
-      Genre: "Historical Fiction",
-      Copies: 5,
-      Status: "Borrowed",
-    },
-    {
-      Title: "1984",
-      Author: "George Orwell",
-      Genre: "Dystopian",
-      Copies: 8,
-      Status: "Available",
-    },
-    {
-      Title: "Clean Code",
-      Author: "Robert C. Martin",
-      Genre: "Programming",
-      Copies: 3,
-      Status: "Reserved",
-    },
-  ]
+  // Generate 100 dummy books with varied titles
+  const generateBooks = () => {
+    const genres = [
+      "Fiction",
+      "History",
+      "Science",
+      "Fantasy",
+      "Biography",
+      "Programming",
+      "Mystery",
+      "Romance",
+      "Adventure",
+      "Philosophy",
+    ]
+    const authors = [
+      "John Smith",
+      "Jane Doe",
+      "Emily Carter",
+      "Robert Brown",
+      "Sarah Johnson",
+      "David Wilson",
+      "Laura Martinez",
+      "Michael Clark",
+      "Olivia Lewis",
+      "Daniel Lee",
+    ]
+
+    const titleParts1 = [
+      "Shadow",
+      "Dream",
+      "Code",
+      "Empire",
+      "Whisper",
+      "Ocean",
+      "Mind",
+      "Secret",
+      "Garden",
+      "Journey",
+      "Legacy",
+      "Storm",
+      "Memory",
+      "Destiny",
+      "Labyrinth",
+      "Galaxy",
+      "Chronicle",
+      "Soul",
+      "Light",
+      "Truth",
+    ]
+
+    const titleParts2 = [
+      "of the Night",
+      "in the Mist",
+      "of Tomorrow",
+      "of Dreams",
+      "of Fire",
+      "and Stone",
+      "of the Mind",
+      "of Time",
+      "and Fate",
+      "of Shadows",
+      "of the Sea",
+      "of Hope",
+      "of Reality",
+      "of Infinity",
+      "and Magic",
+      "of Steel",
+      "of Silence",
+      "of Love",
+      "of Code",
+      "of the Stars",
+    ]
+
+    const books = []
+
+    // Helper to generate a random title
+    const randomTitle = () => {
+      const part1 = titleParts1[Math.floor(Math.random() * titleParts1.length)]
+      const part2 = titleParts2[Math.floor(Math.random() * titleParts2.length)]
+      return `${part1} ${part2}`
+    }
+
+    // Generate 50 Available
+    for (let i = 0; i < 50; i++) {
+      books.push({
+        Title: randomTitle(),
+        Author: authors[i % authors.length],
+        Genre: genres[i % genres.length],
+        Copies: Math.floor(Math.random() * 10) + 1,
+        Status: "Available",
+      })
+    }
+
+    // Generate 30 Borrowed
+    for (let i = 0; i < 30; i++) {
+      books.push({
+        Title: randomTitle(),
+        Author: authors[(i + 2) % authors.length],
+        Genre: genres[(i + 3) % genres.length],
+        Copies: Math.floor(Math.random() * 10) + 1,
+        Status: "Borrowed",
+      })
+    }
+
+    // Generate 20 Reserved
+    for (let i = 0; i < 20; i++) {
+      books.push({
+        Title: randomTitle(),
+        Author: authors[(i + 4) % authors.length],
+        Genre: genres[(i + 5) % genres.length],
+        Copies: Math.floor(Math.random() * 10) + 1,
+        Status: "Reserved",
+      })
+    }
+
+    return books
+  }
+
+  const books = generateBooks()
 
   // Filter books
   const filtered = books.filter(
@@ -48,7 +136,7 @@ export default function BookInventoryPage() {
       b.Genre.toLowerCase().includes(query.toLowerCase())
   )
 
-  // Helper for colored status labels
+  // Status badge
   const StatusBadge = ({ status }) => {
     let colors = "bg-gray-100 text-gray-700"
     let Icon = Clock
@@ -69,6 +157,12 @@ export default function BookInventoryPage() {
       </span>
     )
   }
+
+  // Dynamic totals
+  const totalBooks = books.reduce((sum, b) => sum + b.Copies, 0)
+  const available = books.filter((b) => b.Status === "Available").reduce((sum, b) => sum + b.Copies, 0)
+  const borrowed = books.filter((b) => b.Status === "Borrowed").reduce((sum, b) => sum + b.Copies, 0)
+  const reserved = books.filter((b) => b.Status === "Reserved").reduce((sum, b) => sum + b.Copies, 0)
 
   return (
     <div className="space-y-6">
@@ -101,7 +195,7 @@ export default function BookInventoryPage() {
         </div>
 
         {/* Book table */}
-        <div className="p-3">
+        <div className="p-3 overflow-auto">
           <Table
             columns={["Title", "Author", "Genre", "Copies", "Status", "Actions"]}
             data={filtered.map((b) => ({
@@ -122,19 +216,19 @@ export default function BookInventoryPage() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
           <div>
             <p className="text-sm text-gray-500">Total Books</p>
-            <p className="text-lg font-semibold">328</p>
+            <p className="text-lg font-semibold">{totalBooks}</p>
           </div>
           <div>
             <p className="text-sm text-gray-500">Available</p>
-            <p className="text-lg font-semibold">280</p>
+            <p className="text-lg font-semibold text-green-700">{available}</p>
           </div>
           <div>
             <p className="text-sm text-gray-500">Borrowed</p>
-            <p className="text-lg font-semibold">35</p>
+            <p className="text-lg font-semibold text-yellow-700">{borrowed}</p>
           </div>
           <div>
             <p className="text-sm text-gray-500">Reserved</p>
-            <p className="text-lg font-semibold">13</p>
+            <p className="text-lg font-semibold text-blue-700">{reserved}</p>
           </div>
         </div>
       </Card>

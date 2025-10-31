@@ -8,13 +8,28 @@ import { Table } from "@/components/Table"
 export default function BooksPage() {
   const [query, setQuery] = useState("")
 
-  // Dummy book data (you can replace this with API data later)
+  // Expanded book data (20 entries)
   const books = [
     { Title: "The Great Gatsby", Author: "F. Scott Fitzgerald", Genre: "Classic Fiction", Status: "Available" },
     { Title: "To Kill a Mockingbird", Author: "Harper Lee", Genre: "Historical Fiction", Status: "Borrowed" },
     { Title: "1984", Author: "George Orwell", Genre: "Dystopian", Status: "Available" },
     { Title: "The Lean Startup", Author: "Eric Ries", Genre: "Business", Status: "Reserved" },
     { Title: "Clean Code", Author: "Robert C. Martin", Genre: "Programming", Status: "Available" },
+    { Title: "The Hobbit", Author: "J.R.R. Tolkien", Genre: "Fantasy", Status: "Available" },
+    { Title: "Pride and Prejudice", Author: "Jane Austen", Genre: "Romance", Status: "Borrowed" },
+    { Title: "The Catcher in the Rye", Author: "J.D. Salinger", Genre: "Coming-of-Age", Status: "Available" },
+    { Title: "Moby-Dick", Author: "Herman Melville", Genre: "Adventure", Status: "Reserved" },
+    { Title: "Brave New World", Author: "Aldous Huxley", Genre: "Science Fiction", Status: "Available" },
+    { Title: "Sapiens: A Brief History of Humankind", Author: "Yuval Noah Harari", Genre: "Non-Fiction", Status: "Available" },
+    { Title: "The Pragmatic Programmer", Author: "Andrew Hunt & David Thomas", Genre: "Programming", Status: "Borrowed" },
+    { Title: "The Alchemist", Author: "Paulo Coelho", Genre: "Philosophical Fiction", Status: "Available" },
+    { Title: "Atomic Habits", Author: "James Clear", Genre: "Self-Help", Status: "Available" },
+    { Title: "Dune", Author: "Frank Herbert", Genre: "Science Fiction", Status: "Reserved" },
+    { Title: "The Design of Everyday Things", Author: "Don Norman", Genre: "Design", Status: "Available" },
+    { Title: "Thinking, Fast and Slow", Author: "Daniel Kahneman", Genre: "Psychology", Status: "Borrowed" },
+    { Title: "The Art of War", Author: "Sun Tzu", Genre: "Strategy", Status: "Available" },
+    { Title: "Meditations", Author: "Marcus Aurelius", Genre: "Philosophy", Status: "Available" },
+    { Title: "Harry Potter and the Sorcerer’s Stone", Author: "J.K. Rowling", Genre: "Fantasy", Status: "Borrowed" },
   ]
 
   // Simple search filter
