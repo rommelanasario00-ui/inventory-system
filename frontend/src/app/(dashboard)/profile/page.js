@@ -7,12 +7,12 @@ import { Card } from "@/components/Card"
 export default function ProfilePage() {
   const [editing, setEditing] = useState(false)
   const [profile, setProfile] = useState({
-    name: "John Dela Cruz",
-    email: "john.delacruz@company.com",
-    position: "Software Engineer",
-    department: "Engineering",
+    name: "Rommel Anasario",
+    email: "rommel.anasario@iihc.bsis.com",
+    position: "Data Analyst",
+    department: "Information System",
     salary: "₱60,000",
-    dateHired: "March 12, 2022",
+    dateHired: "December 5 2025",
   })
 
   const handleChange = (field, value) => {
